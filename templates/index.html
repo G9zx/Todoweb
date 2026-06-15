@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App - รายการสิ่งที่ต้องทำ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Todo App</h1>
+            <p class="subtitle">จัดการรายการสิ่งที่ต้องทำของคุณ</p>
+        </header>
+
+        <!-- Add Todo Form -->
+        <div class="add-todo-section">
+            <h2>เพิ่มรายการใหม่</h2>
+            <form id="addTodoForm">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="todoTitle" 
+                        placeholder="ชื่อรายการ (จำเป็น)" 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="form-group">
+                    <textarea 
+                        id="todoDescription" 
+                        placeholder="รายละเอียด (ไม่บังคับ)"
+                        rows="3"
+                    ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span>➕</span> เพิ่มรายการ
+                </button>
+            </form>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">
+                ทั้งหมด (<span id="countAll">0</span>)
+            </button>
+            <button class="filter-btn" data-filter="active">
+                ยังไม่เสร็จ (<span id="countActive">0</span>)
+            </button>
+            <button class="filter-btn" data-filter="completed">
+                เสร็จแล้ว (<span id="countCompleted">0</span>)
+            </button>
+        </div>
+
+        <!-- Todos List -->
+        <div class="todos-section">
+            <h2>รายการทั้งหมด</h2>
+            <div id="todosList" class="todos-list">
+                <!-- Todos will be inserted here -->
+            </div>
+            <div id="emptyState" class="empty-state">
+                <p>🎉 ยังไม่มีรายการ เริ่มเพิ่มรายการแรกของคุณเลย!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>แก้ไขรายการ</h2>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editTodoForm">
+                <input type="hidden" id="editTodoId">
+                <div class="form-group">
+                    <label for="editTodoTitle">ชื่อรายการ</label>
+                    <input 
+                        type="text" 
+                        id="editTodoTitle" 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="editTodoDescription">รายละเอียด</label>
+                    <textarea 
+                        id="editTodoDescription" 
+                        rows="4"
+                    ></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        บันทึก
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
